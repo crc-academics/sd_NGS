@@ -1,0 +1,1352 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Unduh Sertifikat Siswa | SD National Global School</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-page: #F7F5F0;
+      --bg-card: #FFFFFF;
+      --bg-subtle: #F0ECE3;
+      --ink-primary: #162436;
+      --ink-secondary: #475569;
+      --border-default: #D6D0C4;
+      --border-strong: #94A3B8;
+      --brand-blue: #1D4ED8;
+      --brand-blue-hover: #1E40AF;
+      --brand-blue-soft: #EFF6FF;
+      --accent-amber: #92400E;
+      --accent-amber-bg: #FEF3C7;
+      --status-ready-text: #166534;
+      --status-ready-bg: #DCFCE7;
+      --status-pending-text: #92400E;
+      --status-pending-bg: #FEF3C7;
+      --status-error-text: #991B1B;
+      --status-error-bg: #FEE2E2;
+      --focus-ring: #1D4ED8;
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --shadow-card: 0 2px 10px rgba(22, 36, 54, 0.06);
+      --shadow-dropdown: 0 12px 28px rgba(22, 36, 54, 0.14);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      font-size: 16px;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      background-color: var(--bg-page);
+      color: var(--ink-primary);
+      font-family: 'Source Sans 3', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      line-height: 1.55;
+      display: flex;
+      flex-direction: column;
+    }
+
+    h1, h2, h3, button, input, .font-heading {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+
+    /* Base interactive affordances (R-39) */
+    a[href],
+    button:not(:disabled),
+    [role="tab"]:not([aria-disabled="true"]),
+    [role="option"]:not([aria-disabled="true"]),
+    label[for] {
+      cursor: pointer;
+    }
+
+    button:disabled,
+    [aria-disabled="true"] {
+      cursor: not-allowed;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus-ring);
+      outline-offset: 2px;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: 16px;
+      top: -60px;
+      z-index: 100;
+      background: var(--ink-primary);
+      color: #FFFFFF;
+      padding: 10px 16px;
+      border-radius: var(--radius-sm);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .skip-link:focus {
+      top: 12px;
+    }
+
+    /* Header */
+    .site-header {
+      background: var(--bg-card);
+      border-bottom: 1px solid var(--border-default);
+    }
+
+    .header-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 18px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand-block {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .brand-school {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.9375rem;
+      font-weight: 700;
+      color: var(--ink-primary);
+      letter-spacing: -0.01em;
+    }
+
+    .brand-program {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--accent-amber);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .sync-meta {
+      font-size: 0.875rem;
+      color: var(--ink-secondary);
+    }
+
+    .btn-refresh {
+      min-height: 44px;
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-card);
+      color: var(--ink-primary);
+      font-size: 0.875rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn-refresh:hover:not(:disabled) {
+      background: var(--bg-subtle);
+      border-color: var(--ink-primary);
+    }
+
+    .btn-refresh:active:not(:disabled) {
+      background: #E5DFD3;
+    }
+
+    .btn-refresh:disabled {
+      opacity: 0.6;
+    }
+
+    /* Main Layout: Mobile 1-col, Tablet 1-col centered, Desktop 2-col */
+    .main-shell {
+      flex: 1;
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 24px 20px 48px;
+    }
+
+    .page-intro {
+      margin-bottom: 24px;
+      max-width: 680px;
+    }
+
+    .page-intro h1 {
+      margin: 0 0 8px;
+      font-size: clamp(1.5rem, 3vw, 2.125rem);
+      line-height: 1.2;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--ink-primary);
+    }
+
+    .page-intro p {
+      margin: 0;
+      font-size: 1rem;
+      color: var(--ink-secondary);
+    }
+
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 24px;
+      align-items: start;
+    }
+
+    @media (min-width: 640px) and (max-width: 929px) {
+      .main-shell {
+        max-width: 760px;
+        padding: 32px 28px 56px;
+      }
+    }
+
+    @media (min-width: 930px) {
+      .main-shell {
+        padding: 36px 24px 64px;
+      }
+
+      .workspace-grid {
+        grid-template-columns: minmax(340px, 420px) minmax(0, 1fr);
+        gap: 28px;
+      }
+    }
+
+    .panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-card);
+    }
+
+    @media (min-width: 640px) {
+      .panel {
+        padding: 24px;
+      }
+    }
+
+    .panel-title {
+      margin: 0 0 16px;
+      font-size: 1.0625rem;
+      font-weight: 700;
+      color: var(--ink-primary);
+    }
+
+    /* Rombel Tabs */
+    .field-group {
+      margin-bottom: 20px;
+    }
+
+    .field-group:last-child {
+      margin-bottom: 0;
+    }
+
+    .field-label {
+      display: block;
+      margin-bottom: 8px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.9375rem;
+      font-weight: 600;
+      color: var(--ink-primary);
+    }
+
+    .rombel-tabs {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    @media (min-width: 480px) {
+      .rombel-tabs {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+    }
+
+    @media (min-width: 930px) {
+      .rombel-tabs {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .rombel-btn {
+      min-height: 44px;
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border-default);
+      background: var(--bg-card);
+      color: var(--ink-primary);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .rombel-btn:hover {
+      border-color: var(--brand-blue);
+      background: var(--brand-blue-soft);
+    }
+
+    .rombel-btn[aria-selected="true"] {
+      background: var(--brand-blue);
+      border-color: var(--brand-blue);
+      color: #FFFFFF;
+    }
+
+    .rombel-count {
+      font-size: 0.8125rem;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: var(--bg-subtle);
+      color: var(--ink-primary);
+    }
+
+    .rombel-btn[aria-selected="true"] .rombel-count {
+      background: rgba(255, 255, 255, 0.22);
+      color: #FFFFFF;
+    }
+
+    /* Searchable Dropdown (Combobox) */
+    .combobox-wrap {
+      position: relative;
+    }
+
+    .combobox-input-row {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .combobox-input {
+      width: 100%;
+      min-height: 48px;
+      padding: 10px 84px 10px 14px;
+      border: 1.5px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      background: var(--bg-card);
+      color: var(--ink-primary);
+      font-size: 1rem;
+      line-height: 1.4;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .combobox-input::placeholder {
+      color: #64748B;
+    }
+
+    .combobox-input:hover:not(:disabled) {
+      border-color: var(--ink-primary);
+    }
+
+    .combobox-input:focus {
+      border-color: var(--brand-blue);
+      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.16);
+      outline: none;
+    }
+
+    .combobox-input:disabled {
+      background: var(--bg-subtle);
+      color: var(--ink-secondary);
+    }
+
+    .combobox-controls {
+      position: absolute;
+      right: 4px;
+      top: 50%;
+      transform: translateY(-50%);
+      display: flex;
+      align-items: center;
+      gap: 2px;
+    }
+
+    .icon-btn {
+      width: 38px;
+      height: 38px;
+      border: 0;
+      border-radius: 6px;
+      background: transparent;
+      color: var(--ink-secondary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .icon-btn:hover:not(:disabled) {
+      background: var(--bg-subtle);
+      color: var(--ink-primary);
+    }
+
+    .icon-btn.hidden {
+      display: none;
+    }
+
+    .dropdown-list {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: calc(100% + 6px);
+      z-index: 30;
+      margin: 0;
+      padding: 6px;
+      list-style: none;
+      max-height: 300px;
+      overflow-y: auto;
+      background: var(--bg-card);
+      border: 1.5px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-dropdown);
+    }
+
+    .dropdown-list[hidden] {
+      display: none;
+    }
+
+    .dropdown-option {
+      min-height: 46px;
+      padding: 9px 12px;
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      transition: background-color 0.1s ease;
+    }
+
+    .dropdown-option:hover,
+    .dropdown-option[data-active="true"] {
+      background: var(--brand-blue-soft);
+    }
+
+    .dropdown-option[aria-selected="true"] {
+      background: #DBEAFE;
+    }
+
+    .option-main {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .option-name {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.9375rem;
+      font-weight: 600;
+      color: var(--ink-primary);
+      overflow-wrap: anywhere;
+    }
+
+    .option-meta {
+      font-size: 0.8125rem;
+      color: var(--ink-secondary);
+    }
+
+    .status-tag {
+      flex-shrink: 0;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+    }
+
+    .status-tag.ready {
+      background: var(--status-ready-bg);
+      color: var(--status-ready-text);
+    }
+
+    .status-tag.pending {
+      background: var(--status-pending-bg);
+      color: var(--status-pending-text);
+    }
+
+    .dropdown-empty {
+      padding: 16px 12px;
+      text-align: center;
+      font-size: 0.9375rem;
+      color: var(--ink-secondary);
+    }
+
+    .helper-text {
+      margin: 8px 0 0;
+      font-size: 0.875rem;
+      color: var(--ink-secondary);
+    }
+
+    /* Banner for Demo / Config Notice */
+    .notice-bar {
+      margin-bottom: 20px;
+      padding: 12px 16px;
+      border-radius: var(--radius-md);
+      border: 1px solid #D97706;
+      background: var(--accent-amber-bg);
+      color: var(--accent-amber);
+      font-size: 0.9375rem;
+    }
+
+    .notice-bar[hidden] {
+      display: none;
+    }
+
+    .notice-bar strong {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    /* Result Panel States */
+    .state-box {
+      padding: 36px 20px;
+      text-align: center;
+      border: 1.5px dashed var(--border-default);
+      border-radius: var(--radius-md);
+      background: #FAF8F4;
+    }
+
+    .state-box h2 {
+      margin: 0 0 8px;
+      font-size: 1.125rem;
+      font-weight: 700;
+      color: var(--ink-primary);
+    }
+
+    .state-box p {
+      margin: 0 auto;
+      max-width: 420px;
+      color: var(--ink-secondary);
+      font-size: 0.9375rem;
+    }
+
+    .state-box.error-box {
+      border-style: solid;
+      border-color: #DC2626;
+      background: var(--status-error-bg);
+    }
+
+    .state-box.error-box h2,
+    .state-box.error-box p {
+      color: var(--status-error-text);
+    }
+
+    .state-actions {
+      margin-top: 16px;
+      display: flex;
+      justify-content: center;
+    }
+
+    /* Student Certificate View */
+    .student-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 16px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--border-default);
+    }
+
+    .student-name {
+      margin: 0 0 6px;
+      font-size: clamp(1.25rem, 2.2vw, 1.5rem);
+      font-weight: 800;
+      line-height: 1.25;
+      color: var(--ink-primary);
+    }
+
+    .student-meta-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 16px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      font-size: 0.9375rem;
+      color: var(--ink-secondary);
+    }
+
+    .student-meta-list strong {
+      color: var(--ink-primary);
+      font-weight: 600;
+    }
+
+    .preview-frame-wrap {
+      width: 100%;
+      aspect-ratio: 16 / 11;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-default);
+      background: var(--bg-subtle);
+      overflow: hidden;
+      margin-bottom: 18px;
+      position: relative;
+    }
+
+    .preview-iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+    }
+
+    .preview-image {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      background: var(--bg-subtle);
+    }
+
+    .cert-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn-primary,
+    .btn-secondary {
+      min-height: 48px;
+      padding: 12px 20px;
+      border-radius: var(--radius-sm);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.9375rem;
+      font-weight: 700;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+    }
+
+    .btn-primary {
+      background: var(--brand-blue);
+      color: #FFFFFF;
+      border: 1.5px solid var(--brand-blue);
+      flex: 1 1 200px;
+    }
+
+    .btn-primary:hover {
+      background: var(--brand-blue-hover);
+      border-color: var(--brand-blue-hover);
+    }
+
+    .btn-primary:active {
+      transform: translateY(1px);
+    }
+
+    .btn-secondary {
+      background: var(--bg-card);
+      color: var(--ink-primary);
+      border: 1.5px solid var(--border-strong);
+      flex: 1 1 180px;
+    }
+
+    .btn-secondary:hover {
+      background: var(--bg-subtle);
+      border-color: var(--ink-primary);
+    }
+
+    .pending-box {
+      padding: 24px 20px;
+      border-radius: var(--radius-md);
+      border: 1px solid #D97706;
+      background: var(--status-pending-bg);
+      color: var(--status-pending-text);
+    }
+
+    .pending-box h3 {
+      margin: 0 0 6px;
+      font-size: 1rem;
+      font-weight: 700;
+    }
+
+    .pending-box p {
+      margin: 0;
+      font-size: 0.9375rem;
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: 1px solid var(--border-default);
+      background: var(--bg-card);
+      padding: 16px 20px;
+      text-align: center;
+      font-size: 0.875rem;
+      color: var(--ink-secondary);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Langsung ke pencarian sertifikat</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand-block">
+        <span class="brand-school" id="school-name">SD National Global School</span>
+        <span class="brand-program" id="program-name">Code and Robo Champs</span>
+      </div>
+      <div class="header-actions">
+        <span class="sync-meta" id="updated-at" aria-live="polite"></span>
+        <button type="button" class="btn-refresh" id="btn-refresh" aria-label="Muat ulang data dari Google Sheets">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12a9 9 0 1 1-2.64-6.36"/>
+            <polyline points="21 3 21 9 15 9"/>
+          </svg>
+          <span>Muat Ulang</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="main-shell">
+    <div class="page-intro">
+      <h1>Unduh Sertifikat Siswa</h1>
+      <p>Pilih rombel sesi kelas, lalu ketik atau pilih nama siswa dari daftar untuk melihat dan mengunduh sertifikat.</p>
+    </div>
+
+    <div id="config-notice" class="notice-bar" role="status" hidden></div>
+
+    <div class="workspace-grid">
+      <section class="panel" aria-labelledby="search-panel-title">
+        <h2 id="search-panel-title" class="panel-title">Cari Data Siswa</h2>
+
+        <div class="field-group">
+          <span id="rombel-label" class="field-label">1. Pilih Rombel</span>
+          <div class="rombel-tabs" role="tablist" aria-labelledby="rombel-label" id="rombel-tabs">
+            <button type="button" class="rombel-btn" role="tab" data-rombel="ALL" aria-selected="true">
+              <span>Semua</span>
+              <span class="rombel-count" data-count-for="ALL">0</span>
+            </button>
+            <button type="button" class="rombel-btn" role="tab" data-rombel="Sesi 1" aria-selected="false">
+              <span>Sesi 1</span>
+              <span class="rombel-count" data-count-for="Sesi 1">0</span>
+            </button>
+            <button type="button" class="rombel-btn" role="tab" data-rombel="Sesi 2" aria-selected="false">
+              <span>Sesi 2</span>
+              <span class="rombel-count" data-count-for="Sesi 2">0</span>
+            </button>
+            <button type="button" class="rombel-btn" role="tab" data-rombel="Sesi 3" aria-selected="false">
+              <span>Sesi 3</span>
+              <span class="rombel-count" data-count-for="Sesi 3">0</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label for="student-search" class="field-label">2. Cari atau Pilih Nama Siswa</label>
+          <div class="combobox-wrap" id="combobox-wrap">
+            <div class="combobox-input-row">
+              <input
+                type="text"
+                id="student-search"
+                class="combobox-input"
+                placeholder="Ketik nama siswa atau klik untuk memilih..."
+                autocomplete="off"
+                role="combobox"
+                aria-autocomplete="list"
+                aria-expanded="false"
+                aria-controls="student-listbox"
+                aria-activedescendant=""
+                disabled
+              >
+              <div class="combobox-controls">
+                <button type="button" class="icon-btn hidden" id="btn-clear" aria-label="Hapus pencarian nama">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+                    <line x1="18" y1="6" x2="6" y2="18"/>
+                    <line x1="6" y1="6" x2="18" y2="18"/>
+                  </svg>
+                </button>
+                <button type="button" class="icon-btn" id="btn-toggle-list" aria-label="Buka atau tutup daftar nama siswa" disabled>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="6 9 12 15 18 9"/>
+                  </svg>
+                </button>
+              </div>
+            </div>
+            <ul id="student-listbox" class="dropdown-list" role="listbox" aria-label="Daftar siswa" hidden></ul>
+          </div>
+          <p class="helper-text" id="search-helper" aria-live="polite">Menunggu data siswa dimuat...</p>
+        </div>
+      </section>
+
+      <section class="panel" aria-labelledby="result-panel-title" aria-live="polite">
+        <h2 id="result-panel-title" class="panel-title">Pratinjau dan Unduhan Sertifikat</h2>
+        <div id="result-container">
+          <div class="state-box">
+            <h2>Memuat data siswa...</h2>
+            <p>Sedang mengambil daftar rombel Sesi 1, Sesi 2, dan Sesi 3 dari Google Sheets.</p>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    SD National Global School, Program Code and Robo Champs. Data tersinkronisasi dari Google Sheets resmi kelas.
+  </footer>
+
+  <script>
+    /**
+     * KONFIGURASI UNTUK HOSTING GITHUB PAGES / STATIC HTML:
+     * Setelah deploy Code.gs sebagai Web App di Google Apps Script,
+     * tempel URL Web App di bawah ini (contoh: https://script.google.com/macros/s/AKfycb.../exec).
+     * Jika halaman ini dibuka langsung dari URL Google Apps Script, kolom ini otomatis tidak diperlukan.
+     */
+    const APPS_SCRIPT_API_URL = '';
+
+    const DEMO_FALLBACK_DATA = {
+      ok: true,
+      school: 'SD National Global School',
+      program: 'Code and Robo Champs',
+      updatedAt: 'Mode Pratinjau Lokal',
+      students: [
+        {
+          id: 'sesi-1-1',
+          no: '1',
+          nama: 'Contoh Siswa Sesi 1 (Placeholder)',
+          panggilan: 'Contoh 1',
+          kelas: '1',
+          program: 'Code and Robo Champs',
+          rombel: 'Sesi 1',
+          hasCertificate: true,
+          previewUrl: 'https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf',
+          downloadUrl: 'https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf',
+          openUrl: 'https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf',
+          fileType: 'url'
+        },
+        {
+          id: 'sesi-2-1',
+          no: '1',
+          nama: 'Contoh Siswa Sesi 2 (Belum Ada Link)',
+          panggilan: 'Contoh 2',
+          kelas: '3',
+          program: 'Code and Robo Champs',
+          rombel: 'Sesi 2',
+          hasCertificate: false,
+          previewUrl: '',
+          downloadUrl: '',
+          openUrl: '',
+          fileType: ''
+        },
+        {
+          id: 'sesi-3-1',
+          no: '1',
+          nama: 'Contoh Siswa Sesi 3 (Placeholder)',
+          panggilan: 'Contoh 3',
+          kelas: '5',
+          program: 'Code and Robo Champs',
+          rombel: 'Sesi 3',
+          hasCertificate: true,
+          previewUrl: 'https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf',
+          downloadUrl: 'https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf',
+          openUrl: 'https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf',
+          fileType: 'url'
+        }
+      ]
+    };
+
+    const state = {
+      students: [],
+      selectedRombel: 'ALL',
+      query: '',
+      selectedStudent: null,
+      filtered: [],
+      isOpen: false,
+      activeIndex: -1,
+      isLoading: false
+    };
+
+    const els = {
+      schoolName: document.getElementById('school-name'),
+      programName: document.getElementById('program-name'),
+      updatedAt: document.getElementById('updated-at'),
+      btnRefresh: document.getElementById('btn-refresh'),
+      configNotice: document.getElementById('config-notice'),
+      rombelTabs: document.getElementById('rombel-tabs'),
+      searchInput: document.getElementById('student-search'),
+      btnClear: document.getElementById('btn-clear'),
+      btnToggle: document.getElementById('btn-toggle-list'),
+      listbox: document.getElementById('student-listbox'),
+      comboboxWrap: document.getElementById('combobox-wrap'),
+      searchHelper: document.getElementById('search-helper'),
+      resultContainer: document.getElementById('result-container')
+    };
+
+    function isAppsScriptEnv() {
+      return typeof google !== 'undefined' && google.script && google.script.run;
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function setLoadingUI(loading) {
+      state.isLoading = loading;
+      els.btnRefresh.disabled = loading;
+      els.searchInput.disabled = loading;
+      els.btnToggle.disabled = loading;
+      if (loading) {
+        closeDropdown();
+        els.searchHelper.textContent = 'Sedang mengambil data dari Google Sheets...';
+        els.resultContainer.innerHTML =
+          '<div class="state-box">' +
+          '<h2>Memuat data siswa...</h2>' +
+          '<p>Sedang mengambil daftar rombel Sesi 1, Sesi 2, dan Sesi 3 dari Google Sheets.</p>' +
+          '</div>';
+      }
+    }
+
+    function renderErrorState(message) {
+      els.searchHelper.textContent = 'Data gagal dimuat.';
+      els.resultContainer.innerHTML =
+        '<div class="state-box error-box" role="alert">' +
+        '<h2>Gagal memuat data sertifikat</h2>' +
+        '<p>' + escapeHtml(message) + '</p>' +
+        '<div class="state-actions">' +
+        '<button type="button" class="btn-secondary" id="btn-retry-inline">Coba Muat Ulang</button>' +
+        '</div>' +
+        '</div>';
+      const retryBtn = document.getElementById('btn-retry-inline');
+      if (retryBtn) {
+        retryBtn.addEventListener('click', function () {
+          loadData(true);
+        });
+      }
+    }
+
+    function renderEmptySelection() {
+      if (state.students.length === 0) {
+        els.resultContainer.innerHTML =
+          '<div class="state-box">' +
+          '<h2>Belum ada data siswa</h2>' +
+          '<p>Data siswa pada tab Absen Siswa Sesi 1, 2, dan 3 belum ditemukan. Pastikan sheet sudah terisi lalu klik Muat Ulang.</p>' +
+          '</div>';
+        return;
+      }
+
+      els.resultContainer.innerHTML =
+        '<div class="state-box">' +
+        '<h2>Pilih nama siswa untuk mulai</h2>' +
+        '<p>Pilih rombel di panel sebelah kiri, lalu ketik atau pilih nama siswa dari dropdown untuk menampilkan pratinjau dan tombol unduh sertifikat.</p>' +
+        '</div>';
+    }
+
+    function renderSelectedStudent(student) {
+      if (!student) {
+        renderEmptySelection();
+        return;
+      }
+
+      const kelasText = student.kelas ? 'Kelas ' + escapeHtml(student.kelas) : 'Kelas belum diisi';
+      const statusBadge = student.hasCertificate
+        ? '<span class="status-tag ready">Sertifikat Tersedia</span>'
+        : '<span class="status-tag pending">Belum Diunggah</span>';
+
+      let bodyHtml = '';
+
+      if (student.hasCertificate) {
+        const previewEl = student.fileType === 'image'
+          ? '<img class="preview-image" src="' + escapeHtml(student.previewUrl) + '" alt="Pratinjau sertifikat ' + escapeHtml(student.nama) + '">'
+          : '<iframe class="preview-iframe" src="' + escapeHtml(student.previewUrl) + '" title="Pratinjau sertifikat ' + escapeHtml(student.nama) + '" allow="autoplay"></iframe>';
+
+        bodyHtml =
+          '<div class="preview-frame-wrap">' + previewEl + '</div>' +
+          '<div class="cert-actions">' +
+          '<a class="btn-primary" href="' + escapeHtml(student.downloadUrl) + '" target="_blank" rel="noopener noreferrer" download>' +
+          '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+          '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>' +
+          '<polyline points="7 10 12 15 17 10"/>' +
+          '<line x1="12" y1="15" x2="12" y2="3"/>' +
+          '</svg>' +
+          '<span>Unduh Sertifikat</span>' +
+          '</a>' +
+          '<a class="btn-secondary" href="' + escapeHtml(student.openUrl) + '" target="_blank" rel="noopener noreferrer">' +
+          '<span>Buka di Tab Baru</span>' +
+          '</a>' +
+          '</div>';
+      } else {
+        bodyHtml =
+          '<div class="pending-box" role="status">' +
+          '<h3>Sertifikat belum tersedia</h3>' +
+          '<p>Tautan sertifikat untuk <strong>' + escapeHtml(student.nama) + '</strong> belum diisi pada kolom Link Certificate di Google Sheets. Silakan hubungi guru atau admin kelas.</p>' +
+          '</div>';
+      }
+
+      els.resultContainer.innerHTML =
+        '<div class="student-header">' +
+        '<div>' +
+        '<h3 class="student-name">' + escapeHtml(student.nama) + '</h3>' +
+        '<ul class="student-meta-list">' +
+        '<li><strong>Rombel:</strong> ' + escapeHtml(student.rombel) + '</li>' +
+        '<li><strong>' + kelasText + '</strong></li>' +
+        '<li><strong>Program:</strong> ' + escapeHtml(student.program) + '</li>' +
+        '</ul>' +
+        '</div>' +
+        statusBadge +
+        '</div>' +
+        bodyHtml;
+    }
+
+    function updateRombelCounts() {
+      const counts = {
+        ALL: state.students.length,
+        'Sesi 1': 0,
+        'Sesi 2': 0,
+        'Sesi 3': 0
+      };
+      state.students.forEach(function (s) {
+        if (Object.prototype.hasOwnProperty.call(counts, s.rombel)) {
+          counts[s.rombel] += 1;
+        }
+      });
+
+      Object.keys(counts).forEach(function (key) {
+        const badge = els.rombelTabs.querySelector('[data-count-for="' + key + '"]');
+        if (badge) badge.textContent = String(counts[key]);
+      });
+    }
+
+    function getFilteredStudents() {
+      const q = state.query.trim().toLowerCase();
+      return state.students.filter(function (s) {
+        if (state.selectedRombel !== 'ALL' && s.rombel !== state.selectedRombel) {
+          return false;
+        }
+        if (!q) return true;
+        const nama = (s.nama || '').toLowerCase();
+        const panggilan = (s.panggilan || '').toLowerCase();
+        const kelas = (s.kelas || '').toLowerCase();
+        return nama.indexOf(q) !== -1 || panggilan.indexOf(q) !== -1 || kelas.indexOf(q) !== -1;
+      });
+    }
+
+    function updateHelperText() {
+      const totalInRombel = state.selectedRombel === 'ALL'
+        ? state.students.length
+        : state.students.filter(function (s) { return s.rombel === state.selectedRombel; }).length;
+      const rombelText = state.selectedRombel === 'ALL' ? 'semua rombel' : state.selectedRombel;
+
+      if (state.query.trim()) {
+        els.searchHelper.textContent =
+          'Menampilkan ' + state.filtered.length + ' dari ' + totalInRombel + ' siswa di ' + rombelText + '.';
+      } else {
+        els.searchHelper.textContent =
+          totalInRombel + ' siswa tersedia di ' + rombelText + '. Ketik nama atau buka daftar dropdown.';
+      }
+    }
+
+    function renderDropdown() {
+      state.filtered = getFilteredStudents();
+      updateHelperText();
+
+      if (state.filtered.length === 0) {
+        els.listbox.innerHTML =
+          '<li class="dropdown-empty" role="status">Nama siswa tidak ditemukan pada rombel ini. Coba ganti kata kunci atau pilih tab Semua.</li>';
+        state.activeIndex = -1;
+        els.searchInput.setAttribute('aria-activedescendant', '');
+        return;
+      }
+
+      if (state.activeIndex >= state.filtered.length) {
+        state.activeIndex = 0;
+      }
+
+      const itemsHtml = state.filtered.map(function (s, idx) {
+        const isSelected = state.selectedStudent && state.selectedStudent.id === s.id;
+        const isActive = idx === state.activeIndex;
+        const optionId = 'opt-' + idx;
+        const subMeta = [s.rombel, s.kelas ? ('Kelas ' + s.kelas) : ''].filter(Boolean).join(' / ');
+        const tag = s.hasCertificate
+          ? '<span class="status-tag ready">Tersedia</span>'
+          : '<span class="status-tag pending">Belum ada</span>';
+
+        return (
+          '<li id="' + optionId + '" class="dropdown-option" role="option" data-index="' + idx + '"' +
+          ' aria-selected="' + (isSelected ? 'true' : 'false') + '"' +
+          ' data-active="' + (isActive ? 'true' : 'false') + '">' +
+          '<div class="option-main">' +
+          '<span class="option-name">' + escapeHtml(s.nama) + '</span>' +
+          '<span class="option-meta">' + escapeHtml(subMeta) + '</span>' +
+          '</div>' +
+          tag +
+          '</li>'
+        );
+      }).join('');
+
+      els.listbox.innerHTML = itemsHtml;
+
+      if (state.activeIndex >= 0) {
+        els.searchInput.setAttribute('aria-activedescendant', 'opt-' + state.activeIndex);
+        const activeEl = document.getElementById('opt-' + state.activeIndex);
+        if (activeEl && activeEl.scrollIntoView) {
+          activeEl.scrollIntoView({ block: 'nearest' });
+        }
+      } else {
+        els.searchInput.setAttribute('aria-activedescendant', '');
+      }
+    }
+
+    function openDropdown() {
+      if (state.isLoading) return;
+      state.isOpen = true;
+      renderDropdown();
+      els.listbox.hidden = false;
+      els.searchInput.setAttribute('aria-expanded', 'true');
+    }
+
+    function closeDropdown() {
+      state.isOpen = false;
+      state.activeIndex = -1;
+      els.listbox.hidden = true;
+      els.searchInput.setAttribute('aria-expanded', 'false');
+      els.searchInput.setAttribute('aria-activedescendant', '');
+    }
+
+    function selectStudent(student) {
+      state.selectedStudent = student;
+      state.query = student.nama;
+      els.searchInput.value = student.nama;
+      els.btnClear.classList.remove('hidden');
+      closeDropdown();
+      renderSelectedStudent(student);
+      updateHelperText();
+    }
+
+    function clearSearch() {
+      state.query = '';
+      state.selectedStudent = null;
+      els.searchInput.value = '';
+      els.btnClear.classList.add('hidden');
+      renderEmptySelection();
+      openDropdown();
+      els.searchInput.focus();
+    }
+
+    function handleDataSuccess(data, isDemo) {
+      setLoadingUI(false);
+
+      if (!data || !Array.isArray(data.students)) {
+        renderErrorState('Format data dari Google Apps Script tidak valid.');
+        return;
+      }
+
+      state.students = data.students;
+      if (data.school) els.schoolName.textContent = data.school;
+      if (data.program) els.programName.textContent = data.program;
+      if (data.updatedAt) els.updatedAt.textContent = 'Diperbarui: ' + data.updatedAt;
+
+      if (isDemo) {
+        els.configNotice.hidden = false;
+        els.configNotice.innerHTML =
+          '<strong>Mode Pratinjau Lokal (Data Placeholder):</strong> Isi konstanta <code>APPS_SCRIPT_API_URL</code> di <code>index.html</code> dengan URL Web App Google Apps Script Anda untuk memuat data siswa asli dari Google Sheets.';
+      } else {
+        els.configNotice.hidden = true;
+      }
+
+      updateRombelCounts();
+      state.filtered = getFilteredStudents();
+      updateHelperText();
+
+      if (state.selectedStudent) {
+        const refreshed = state.students.find(function (s) { return s.id === state.selectedStudent.id; });
+        state.selectedStudent = refreshed || null;
+        renderSelectedStudent(state.selectedStudent);
+      } else {
+        renderEmptySelection();
+      }
+    }
+
+    function loadData(forceRefresh) {
+      setLoadingUI(true);
+
+      if (isAppsScriptEnv()) {
+        google.script.run
+          .withSuccessHandler(function (res) {
+            handleDataSuccess(res, false);
+          })
+          .withFailureHandler(function (err) {
+            setLoadingUI(false);
+            renderErrorState(err && err.message ? err.message : 'Tidak dapat membaca Google Sheets.');
+          })
+          .getCertificateData(Boolean(forceRefresh));
+        return;
+      }
+
+      const apiUrl = (APPS_SCRIPT_API_URL || '').trim();
+      if (!apiUrl) {
+        handleDataSuccess(DEMO_FALLBACK_DATA, true);
+        return;
+      }
+
+      const sep = apiUrl.indexOf('?') === -1 ? '?' : '&';
+      const fullUrl = apiUrl + sep + 'action=api' + (forceRefresh ? '&refresh=1' : '');
+
+      fetch(fullUrl)
+        .then(function (resp) {
+          if (!resp.ok) throw new Error('Server merespons status ' + resp.status);
+          return resp.json();
+        })
+        .then(function (json) {
+          handleDataSuccess(json, false);
+        })
+        .catch(function (err) {
+          setLoadingUI(false);
+          renderErrorState(
+            'Gagal terhubung ke Google Apps Script (' + (err && err.message ? err.message : 'network error') + '). Pastikan Web App sudah di-deploy dengan akses Anyone.'
+          );
+        });
+    }
+
+    /* Event Listeners */
+    els.rombelTabs.addEventListener('click', function (e) {
+      const btn = e.target.closest('.rombel-btn');
+      if (!btn || state.isLoading) return;
+
+      const nextRombel = btn.getAttribute('data-rombel');
+      state.selectedRombel = nextRombel;
+
+      const allBtns = els.rombelTabs.querySelectorAll('.rombel-btn');
+      allBtns.forEach(function (b) {
+        b.setAttribute('aria-selected', b === btn ? 'true' : 'false');
+      });
+
+      if (state.selectedStudent && nextRombel !== 'ALL' && state.selectedStudent.rombel !== nextRombel) {
+        state.selectedStudent = null;
+        state.query = '';
+        els.searchInput.value = '';
+        els.btnClear.classList.add('hidden');
+        renderEmptySelection();
+      }
+
+      state.activeIndex = -1;
+      renderDropdown();
+    });
+
+    els.searchInput.addEventListener('focus', function () {
+      openDropdown();
+    });
+
+    els.searchInput.addEventListener('input', function () {
+      state.query = els.searchInput.value;
+      els.btnClear.classList.toggle('hidden', state.query.length === 0);
+      state.activeIndex = 0;
+      if (!state.isOpen) {
+        openDropdown();
+      } else {
+        renderDropdown();
+      }
+    });
+
+    els.searchInput.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        if (!state.isOpen) {
+          openDropdown();
+          state.activeIndex = state.filtered.length > 0 ? 0 : -1;
+          renderDropdown();
+        } else if (state.filtered.length > 0) {
+          state.activeIndex = (state.activeIndex + 1) % state.filtered.length;
+          renderDropdown();
+        }
+      } else if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        if (!state.isOpen) {
+          openDropdown();
+        }
+        if (state.filtered.length > 0) {
+          state.activeIndex = state.activeIndex <= 0 ? state.filtered.length - 1 : state.activeIndex - 1;
+          renderDropdown();
+        }
+      } else if (e.key === 'Enter') {
+        if (state.isOpen && state.filtered.length > 0) {
+          e.preventDefault();
+          const idx = state.activeIndex >= 0 ? state.activeIndex : 0;
+          selectStudent(state.filtered[idx]);
+        }
+      } else if (e.key === 'Escape') {
+        if (state.isOpen) {
+          e.preventDefault();
+          closeDropdown();
+        }
+      }
+    });
+
+    els.listbox.addEventListener('mousedown', function (e) {
+      // Cegah blur input sebelum item sempat dipilih
+      e.preventDefault();
+    });
+
+    els.listbox.addEventListener('click', function (e) {
+      const opt = e.target.closest('.dropdown-option');
+      if (!opt) return;
+      const idx = Number(opt.getAttribute('data-index'));
+      if (!Number.isNaN(idx) && state.filtered[idx]) {
+        selectStudent(state.filtered[idx]);
+      }
+    });
+
+    els.btnToggle.addEventListener('click', function () {
+      if (state.isOpen) {
+        closeDropdown();
+      } else {
+        openDropdown();
+        els.searchInput.focus();
+      }
+    });
+
+    els.btnClear.addEventListener('click', clearSearch);
+
+    els.btnRefresh.addEventListener('click', function () {
+      loadData(true);
+    });
+
+    document.addEventListener('click', function (e) {
+      if (!els.comboboxWrap.contains(e.target)) {
+        closeDropdown();
+      }
+    });
+
+    loadData(false);
+  </script>
+</body>
+</html>
