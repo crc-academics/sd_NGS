@@ -829,6 +829,22 @@
      */
     const APPS_SCRIPT_API_URL = '';
 
+    const PLACEHOLDER_CERT_SVG =
+      'data:image/svg+xml;charset=UTF-8,' +
+      encodeURIComponent(
+        '<svg xmlns="http://www.w3.org/2000/svg" width="960" height="660" viewBox="0 0 960 660">' +
+        '<rect width="960" height="660" fill="#FDFCF9"/>' +
+        '<rect x="28" y="28" width="904" height="604" fill="none" stroke="#1D4ED8" stroke-width="4" rx="8"/>' +
+        '<rect x="44" y="44" width="872" height="572" fill="none" stroke="#D6D0C4" stroke-width="2" rx="4"/>' +
+        '<text x="480" y="150" text-anchor="middle" font-family="sans-serif" font-size="22" font-weight="700" fill="#92400E">PRATINJAU PLACEHOLDER SERTIFIKAT</text>' +
+        '<text x="480" y="235" text-anchor="middle" font-family="sans-serif" font-size="42" font-weight="800" fill="#162436">SD National Global School</text>' +
+        '<text x="480" y="290" text-anchor="middle" font-family="sans-serif" font-size="24" font-weight="600" fill="#475569">Program Code and Robo Champs</text>' +
+        '<line x1="220" y1="360" x2="740" y2="360" stroke="#D6D0C4" stroke-width="2"/>' +
+        '<text x="480" y="420" text-anchor="middle" font-family="sans-serif" font-size="20" fill="#475569">Sertifikat asli dari Google Drive akan tampil di sini</text>' +
+        '<text x="480" y="454" text-anchor="middle" font-family="sans-serif" font-size="20" fill="#475569">setelah Web App Google Apps Script dihubungkan.</text>' +
+        '</svg>'
+      );
+
     const DEMO_FALLBACK_DATA = {
       ok: true,
       school: 'SD National Global School',
@@ -844,10 +860,10 @@
           program: 'Code and Robo Champs',
           rombel: 'Sesi 1',
           hasCertificate: true,
-          previewUrl: 'https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf',
-          downloadUrl: 'https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf',
-          openUrl: 'https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf',
-          fileType: 'url'
+          previewUrl: PLACEHOLDER_CERT_SVG,
+          downloadUrl: PLACEHOLDER_CERT_SVG,
+          openUrl: PLACEHOLDER_CERT_SVG,
+          fileType: 'image'
         },
         {
           id: 'sesi-2-1',
@@ -872,10 +888,10 @@
           program: 'Code and Robo Champs',
           rombel: 'Sesi 3',
           hasCertificate: true,
-          previewUrl: 'https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf',
-          downloadUrl: 'https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf',
-          openUrl: 'https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf',
-          fileType: 'url'
+          previewUrl: PLACEHOLDER_CERT_SVG,
+          downloadUrl: PLACEHOLDER_CERT_SVG,
+          openUrl: PLACEHOLDER_CERT_SVG,
+          fileType: 'image'
         }
       ]
     };
